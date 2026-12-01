@@ -1,0 +1,78 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,top=.42in,bottom=.48in,left=.62in,right=.62in]{geometry}
+\usepackage{times,amsmath,amssymb,microtype,graphicx,caption}
+\usepackage[square,comma,sort&compress,numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{3pt}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\bibsep}{6pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\captionsetup{font=footnotesize,labelfont=bf,skip=3pt}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\asset}[1]{figures/#1.pdf}
+\begin{document}
+{\centering\fontsize{13.5}{15}\selectfont\bfseries Brownian Diffusion across a Fixed Semipermeable Membrane\par}
+{\centering\normalsize Tyler Rector\par}
+{\centering\small Department of Chemistry and Biochemistry, Old Dominion University, Norfolk, VA 23529\par}
+\vspace{2pt}\hrule\vspace{3pt}
+
+
+\noindent\begin{minipage}[t]{0.485\linewidth}
+\section*{Introduction}
+Diffusion is the spontaneous net movement of any given particle from a region of higher concentration to a region of lower concentration as it approaches equilibrium. In a cellular context, membranes formed of amphipathic phospholipids with polar head groups and fatty acyl chains make a permeable barrier \cite{garrett}. This project attempts a simplified simulation of particle diffusion across a cell membrane for the purpose of educational visualization.
+
+\section*{Model}
+The model defines $N=500$ particles, with an 80:20 ratio in the upper and lower halves, in a cube environment of $L=2.0$ \um\ and a dividing membrane at $z_m=L/2$. The diffusion coefficient ($D=0.35$ \um$^2$/s) and membrane permeability ($P=0.3052$ \um/s) were scaled by a factor of 0.07 from Andrews's slow reversible-transmission simulation parameters \cite{andrews}. The time step of $\Delta t=0.0015$ s and 4000 steps were selected to provide a 6-second observation time while scaling parameters to slow transport for ease of visualization.
+
+The Brownian motion model is \cite{erban}
+\begin{equation}
+\mathbf r^*=\mathbf r(t)+\sqrt{2D\Delta t}\,\boldsymbol\xi,
+\quad \boldsymbol\xi\sim\mathcal N(0,I_3).
+\end{equation}
+In the model, $\mathbf r^*$ represents the proposed position ($x,y,z$), $D$ maintains spread, $\Delta t$ is the time step, and $\xi$ is the normal random variable with a mean of zero and a standard deviation of 1. So at each time increment, the particle moves a random distance in each direction based upon the diffusion coefficient and time step. If at any given time increment a particle attempts to cross the membrane, transmission is calculated via
+\begin{equation}
+p_{\mathrm{pass}}\approx \min\!\left(1,P\sqrt{\frac{\pi\Delta t}{D}}\right).
+\end{equation}
+$p_{\mathrm{pass}}$ is the probability of crossing the membrane, $P$ defines the permeability, $D$ is the diffusion coefficient, and $\Delta t$ is the time step. So at each time increment that a particle attempts a membrane crossing, the equation determines the probability that the particle passes or is reflected \cite{andrews}. Concentration is calculated via
+\begin{equation}
+C_{\pm}=\frac{N_{\pm}}{V},\quad V=\frac{L^3}{2},\quad \Delta C=C_+-C_-.
+\end{equation}
+$C_{\pm}$ is the concentration in each half compartment, $N_{\pm}$ is the number of compartment particles, $V$ is compartment volume, $L$ is the length of the cube, and $\Delta C$ is the concentration difference. At each time increment, the equation finds the concentration in each compartment and the difference between compartments as particles move across the membrane \cite{erban}.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\section*{Results}
+The results demonstrated in Figures 1 and 2 demonstrate the predicted trajectory towards equilibrium for diffusion. At $t=0$, the upper and lower compartments had 100 and 25 particles \um$^{-3}$. At $t=6$, the final concentrations were 65.5 and 59.5 particles \um$^{-3}$, with a change in concentration of 92\% \cite{notebook}. The model purposefully ignores electrochemical forces, membrane dynamics, active transport, crowding, and finite-step transmission.
+
+\par{\centering
+\small\textbf{Figure 1. Start/end summary}\\[1pt]
+\begin{minipage}[t]{0.49\linewidth}\centering\scriptsize 3D start\\[-1pt]\includegraphics[width=.88\linewidth]{\asset{3d_start}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\scriptsize 3D end\\[-1pt]\includegraphics[width=.88\linewidth]{\asset{3d_end}}\end{minipage}\\[5pt]
+\begin{minipage}[t]{0.49\linewidth}\centering\scriptsize XZ start\\[-1pt]\includegraphics[width=.88\linewidth]{\asset{2d_start}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\scriptsize XZ end\\[-1pt]\includegraphics[width=.88\linewidth]{\asset{2d_end}}\end{minipage}\\[2pt]
+\begin{minipage}[t]{0.49\linewidth}\centering\scriptsize Density start\\[-1pt]\includegraphics[width=.88\linewidth]{\asset{probability_start}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\scriptsize Density end\\[-1pt]\includegraphics[width=.88\linewidth]{\asset{probability_end}}\end{minipage}
+\captionof{figure}{The 3D distributions, XZ slices, and probability density maps demonstrate particle redistribution from 0 to 6 s. Gold and purple indicate particles originating above and below the cyan membrane, respectively. Brighter regions indicate higher probability density, which becomes more uniform over time \cite{notebook}.}
+\par}
+
+\vspace{3pt}
+\par{\centering
+\includegraphics[width=.76\linewidth]{\asset{gradient}}
+\captionof{figure}{The upper and lower compartment concentrations are represented by the gold and purple lines, respectively. Over 6 s, both concentrations approach the dotted equilibrium line at 62.5 particles \um$^{-3}$, with the concentration difference decreasing from 75 to 6 particles \um$^{-3}$ \cite{notebook}.}
+\par}
+\end{minipage}
+\clearpage
+\renewcommand{\refname}{References}
+\input{report_references.tex}
+\end{document}
