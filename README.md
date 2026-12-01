@@ -1,6 +1,6 @@
 # Brownian Diffusion
 
-Honors Biochemistry scientific visualization project. A three-dimensional stochastic simulation of Brownian diffusion across a fixed semipermeable membrane.
+Honors ODU Biochemistry(CHEM 441) scientific visualization project. A three-dimensional stochastic simulation of Brownian diffusion across a fixed semipermeable membrane.
 
 ![Concentration changes during Brownian diffusion](Output_figures/brownian_readable_concentration.gif)
 
